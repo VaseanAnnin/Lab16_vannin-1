@@ -26,4 +26,11 @@ with open(file_name, newline="") as file:
         if i == 0:
             print("Header:", row)
             continue
-        print(row)
+        try:
+            date = datetime.datetime.strptime(row[0], "%Y-%m-%d")
+            unemployment_rate = float(row[1])
+        except ValueError:
+            continue
+
+        dates.append(date)
+        unemployment_rates.append(unemployment_rate)
